@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veri Silme Talebi — Düğün Takip</title>
+  <meta name="description" content="Düğün Takip uygulamasındaki kişisel verilerinizi nasıl silebileceğinizi öğrenin." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --rose: #e8637a;
+      --rose-d: #c94b63;
+      --blush: #fdf0f3;
+      --dark: #1a1220;
+      --text: #3d2b38;
+      --muted: #7a6070;
+      --border: #f0dde4;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--blush);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #2d1a26 0%, #4a2040 60%, #6b2d52 100%);
+      color: var(--white);
+      padding: 60px 24px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 30%, rgba(232, 99, 122, .25) 0%, transparent 60%);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--rose), var(--rose-d));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 8px 24px rgba(232, 99, 122, .4);
+    }
+
+    .logo-name {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.3px;
+    }
+
+    header h1 {
+      font-size: clamp(26px, 5vw, 40px);
+      font-weight: 700;
+      letter-spacing: -.5px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    header p {
+      font-size: 16px;
+      color: rgba(255, 255, 255, .72);
+      max-width: 520px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* ── WAVE ── */
+    .wave {
+      display: block;
+      background: var(--blush);
+      margin-top: -2px;
+    }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 24px rgba(45, 26, 38, .06);
+      transition: box-shadow .2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 32px rgba(45, 26, 38, .10);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .icon-rose {
+      background: #fde8ed;
+    }
+
+    .icon-blue {
+      background: #e8f0fe;
+    }
+
+    .icon-green {
+      background: #e6f4ea;
+    }
+
+    .icon-amber {
+      background: #fef3e2;
+    }
+
+    .card-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    /* ── STEPS ── */
+    .steps {
+      list-style: none;
+    }
+
+    .steps li {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .steps li:last-child {
+      border-bottom: none;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--rose), var(--rose-d));
+      border-radius: 50%;
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-content strong {
+      display: block;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 2px;
+    }
+
+    .step-content span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* ── INFO BOX ── */
+    .info-box {
+      background: linear-gradient(135deg, #fde8ed, #fdf0f3);
+      border: 1px solid #f5c6d2;
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      margin-top: 20px;
+    }
+
+    .info-box .emoji {
+      font-size: 22px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .info-box p {
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .info-box strong {
+      color: var(--rose-d);
+    }
+
+    /* ── DATA TABLE ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 14px;
+      background: var(--blush);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    th:first-child {
+      border-radius: 10px 0 0 10px;
+    }
+
+    th:last-child {
+      border-radius: 0 10px 10px 0;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-red {
+      background: #fde8ed;
+      color: #c94b63;
+    }
+
+    .badge-green {
+      background: #e6f4ea;
+      color: #1e7e34;
+    }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 520px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contact-item {
+      background: var(--blush);
+      border-radius: 14px;
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+    }
+
+    .contact-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 6px;
+    }
+
+    .contact-value {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .contact-value a {
+      color: var(--rose-d);
+      text-decoration: none;
+    }
+
+    .contact-value a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer span {
+      color: var(--rose);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">💍</div>
+      <div class="logo-name">Düğün Takip</div>
+    </div>
+    <h1>Veri Silme Talebi</h1>
+    <p>Kişisel verilerinizin silinmesini talep etmek için aşağıdaki adımları izleyebilirsiniz.</p>
+  </header>
+
+  <svg class="wave" viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M0 48L60 42.7C120 37.3 240 26.7 360 21.3C480 16 600 16 720 21.3C840 26.7 960 37.3 1080 40C1200 42.7 1320 37.3 1380 34.7L1440 32V0H0V48Z"
+      fill="#2d1a26" />
+  </svg>
+
+  <main>
+
+    <!-- UYGULAMA İÇİNDEN SİLME -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-rose">📱</div>
+        <div class="card-title">Uygulama Üzerinden Veri Silme</div>
+      </div>
+      <ul class="steps">
+        <li>
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Düğün Takip uygulamasını açın</strong>
+            <span>iPhone'unuzdan uygulamayı başlatın.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Ayarlar sayfasına gidin</strong>
+            <span>Alt menüden ⚙️ Ayarlar simgesine dokunun.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>"Hesabımı Sil" seçeneğini bulun</strong>
+            <span>Sayfanın alt kısmında bu seçenek yer almaktadır.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <strong>Onaylayın</strong>
+            <span>İşlemi onayladığınızda tüm verileriniz kalıcı olarak silinir. Bu işlem geri alınamaz.</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="info-box">
+        <div class="emoji">⏱️</div>
+        <p>Hesap silme talebi anında işleme alınır. <strong>Tüm verileriniz 30 gün içinde</strong> sistemlerimizden
+          tamamen temizlenir.</p>
+      </div>
+    </div>
+
+    <!-- E-POSTA İLE TALEP -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-blue">✉️</div>
+        <div class="card-title">E-posta ile Talep Gönderin</div>
+      </div>
+      <p style="color:var(--muted); font-size:15px; margin-bottom:20px;">
+        Uygulamaya erişiminiz yoksa veya e-posta yoluyla talep göndermek istiyorsanız aşağıdaki adımları izleyin:
+      </p>
+      <ul class="steps">
+        <li>
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Aşağıdaki e-posta adresine yazın</strong>
+            <span>Konu satırına "Veri Silme Talebi" yazın.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Kayıtlı e-posta adresinizi belirtin</strong>
+            <span>Hesabınıza kayıtlı e-posta adresi ile göndermeniz süreci hızlandırır.</span>
+          </div>
+        </li>
+        <li>
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>Talebiniz işleme alınsın</strong>
+            <span>En geç 5 iş günü içinde size geri dönüş yapılır ve verileriniz silinir.</span>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- HANGİ VERİLER SİLİNİR -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-amber">🗂️</div>
+        <div class="card-title">Hangi Veriler Silinir?</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Veri Türü</th>
+            <th>Açıklama</th>
+            <th>Durum</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>👤 Profil Bilgileri</td>
+            <td>Ad, soyad, e-posta</td>
+            <td><span class="badge badge-red">Silinir</span></td>
+          </tr>
+          <tr>
+            <td>👥 Misafir Listesi</td>
+            <td>Tüm misafir kayıtları</td>
+            <td><span class="badge badge-red">Silinir</span></td>
+          </tr>
+          <tr>
+            <td>💰 Bütçe Verileri</td>
+            <td>Harcama ve bütçe kayıtları</td>
+            <td><span class="badge badge-red">Silinir</span></td>
+          </tr>
+          <tr>
+            <td>📅 Randevular</td>
+            <td>Tüm takvim ve randevu bilgileri</td>
+            <td><span class="badge badge-red">Silinir</span></td>
+          </tr>
+          <tr>
+            <td>🎁 Hediye Takibi</td>
+            <td>Hediye listesi ve notlar</td>
+            <td><span class="badge badge-red">Silinir</span></td>
+          </tr>
+          <tr>
+            <td>📊 Uygulama Analitik</td>
+            <td>Anonim kullanım istatistikleri</td>
+            <td><span class="badge badge-green">Anonim kalır</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- İLETİŞİM -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-green">💬</div>
+        <div class="card-title">İletişim Bilgileri</div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="contact-label">E-posta</div>
+          <div class="contact-value">
+            <a href="mailto:destek@duguntakip.com">destek@duguntakip.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Yanıt Süresi</div>
+          <div class="contact-value">En fazla 5 iş günü</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Uygulama</div>
+          <div class="contact-value">Düğün Takip</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Platform</div>
+          <div class="contact-value">iOS (App Store)</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© 2025 Düğün Takip · Tüm hakları saklıdır · Kişisel verileriniz <span>❤️</span> ile korunur</p>
+  </footer>
+
+</body>
+
+</html>
